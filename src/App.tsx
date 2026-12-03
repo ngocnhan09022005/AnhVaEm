@@ -1,27 +1,39 @@
-import { Link, Route, Routes } from 'react-router'
+import { Navigate, Route, Routes } from 'react-router'
+import AppLayout from './components/AppLayout'
+import ProtectedRoute from './components/ProtectedRoute'
+import AuthPage from './pages/AuthPage'
+import ChatPage from './pages/ChatPage'
+import ChatThreadPage from './pages/ChatThreadPage'
+import ConnectionsPage from './pages/ConnectionsPage'
+import AdminPage from './pages/AdminPage'
 import HomePage from './pages/HomePage'
 import MapPage from './pages/MapPage'
 import NotFoundPage from './pages/NotFoundPage'
+import PersonProfilePage from './pages/PersonProfilePage'
+import ProfilePage from './pages/ProfilePage'
+import TasksPage from './pages/TasksPage'
 
 function App() {
   return (
-    <div className="min-h-svh bg-[#f8f6f3] text-[#332c2a]">
-      <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-5 sm:px-8">
-        <Link className="text-lg font-semibold tracking-tight" to="/">
-          Anh và Em <span aria-hidden="true">♡</span>
-        </Link>
-        <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-[#82736d]">
-          Kết nối riêng tư
-        </span>
-      </header>
-      <main className="mx-auto w-full max-w-5xl px-5 pb-16 sm:px-8">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/map" element={<MapPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </main>
-    </div>
+    <Routes>
+      <Route element={<AuthPage mode="login" />} path="/login" />
+      <Route element={<AuthPage mode="signup" />} path="/signup" />
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AppLayout />}>
+          <Route element={<Navigate replace to="/home" />} index />
+          <Route element={<HomePage />} path="home" />
+          <Route element={<AdminPage />} path="admin" />
+          <Route element={<MapPage />} path="map" />
+          <Route element={<ChatPage />} path="chat" />
+          <Route element={<ChatThreadPage />} path="chat/:recipientId" />
+          <Route element={<TasksPage />} path="tasks" />
+          <Route element={<ProfilePage />} path="profile" />
+          <Route element={<ConnectionsPage />} path="profile/connections" />
+          <Route element={<PersonProfilePage />} path="people/:personId" />
+        </Route>
+      </Route>
+      <Route element={<NotFoundPage />} path="*" />
+    </Routes>
   )
 }
 

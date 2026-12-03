@@ -1,0 +1,4 @@
+project_id = "anhvaem"
+
+[functions.admin-user-action]
+verify_jwt = true

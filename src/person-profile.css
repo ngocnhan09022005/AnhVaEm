@@ -1,0 +1,95 @@
+.person-profile-page {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding-top: clamp(12px, 4vh, 40px);
+  padding-bottom: 24px;
+}
+
+.person-profile-back {
+  display: inline-flex;
+  margin-bottom: 18px;
+  color: var(--accent-strong);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.person-profile-back:hover {
+  text-decoration: underline;
+}
+
+.person-profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+}
+
+.person-profile-avatar-frame {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  overflow: visible;
+}
+
+.person-profile-identity {
+  min-width: 0;
+}
+
+.person-profile-identity h1 {
+  overflow-wrap: anywhere;
+  margin: 5px 0 0;
+  color: var(--text);
+  font-size: clamp(22px, 6vw, 30px);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.person-profile-level {
+  margin: 6px 0 13px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.person-profile-level span {
+  padding: 0 3px;
+}
+
+.person-profile-chat-link {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--accent);
+  padding: 0 16px;
+  color: var(--accent-contrast);
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.person-profile-bio-card {
+  margin-top: 14px;
+}
+
+.person-profile-bio {
+  margin: 10px 0 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 390px) {
+  .person-profile-hero {
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .person-profile-avatar-frame {
+    width: 88px;
+    height: 88px;
+  }
+}
